@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOOD - Group of Open-minded Outstanding Doers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c5aa0;
+            --secondary: #f8c537;
+            --accent: #e63946;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --info: #17a2b8;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), #1a3a6e);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 5rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--dark);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background-color: #e6b22e;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Members Section */
+        .members-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .member-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            text-align: center;
+            padding: 1.5rem 1rem;
+        }
+
+        .member-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .member-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .member-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .member-role {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .role-specialist {
+            background-color: rgba(40, 167, 69, 0.2);
+            color: var(--success);
+        }
+
+        .role-member {
+            background-color: rgba(23, 162, 184, 0.2);
+            color: var(--info);
+        }
+
+        .role-coordinator {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: var(--warning);
+        }
+
+        .role-mentor {
+            background-color: rgba(220, 53, 69, 0.2);
+            color: var(--danger);
+        }
+
+        .member-email {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .leader-card {
+            grid-column: 1 / -1;
+            max-width: 500px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--primary), #1a3a6e);
+            color: white;
+            padding: 2rem;
+        }
+
+        .leader-card .member-avatar {
+            background-color: var(--secondary);
+            color: var(--dark);
+        }
+
+        .leader-card .member-role {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .leader-card .member-email {
+            color: var(--secondary);
+        }
+
+        /* Teacher Guidance Section */
+        .guidance-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .guidance-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            border-left: 5px solid var(--secondary);
+        }
+
+        .guidance-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .guidance-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .guidance-card p {
+            margin-bottom: 1rem;
+        }
+
+        .guidance-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #666;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+        }
+
+        /* News Section */
+        .news-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .news-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .news-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .news-card:hover .news-image img {
+            transform: scale(1.05);
+        }
+
+        .news-content {
+            padding: 1.5rem;
+        }
+
+        .news-date {
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .news-content p {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .read-more {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+
+        .read-more:hover {
+            gap: 10px;
+            color: var(--accent);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .contact-details {
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+
+        .contact-form {
+            flex: 1;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            flex: 1;
+        }
+
+        .footer-logo .logo-text {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links {
+            flex: 1;
+        }
+
+        .footer-links h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-contact {
+            flex: 1;
+        }
+
+        .footer-contact h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .footer-contact p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            
+            nav ul li {
+                margin-left: 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .members-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .guidance-container, .news-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                margin-top: 1rem;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <div class="logo-text">GOOD</div>
+                        <div class="logo-subtitle">Group of Open-minded Outstanding Doers</div>
+                    </div>
+                </div>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#members">Members</a></li>
+                        <li><a href="#guidance">Teacher Guidance</a></li>
+                        <li><a href="#news">News & Updates</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Empowering Class 10 Students for Academic Excellence</h1>
+            <p>GOOD is a community of motivated students and dedicated mentors working together to improve exam performance through shared knowledge and effective strategies.</p>
+            <a href="#about" class="btn">Learn More</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About GOOD</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our Mission</h3>
+                    <p>GOOD (Group of Open-minded Outstanding Doers) is a student-led community dedicated to helping Class 10 students excel in their board examinations. We believe in the power of collaboration, shared knowledge, and effective study techniques.</p>
+                    <p>Our community brings together students from across Assam to share study tips, resources, and strategies that have proven successful in improving academic performance.</p>
+                    <p>With guidance from experienced teachers and mentors, we create a supportive environment where every member can thrive and achieve their academic goals.</p>
+                    <a href="#members" class="btn">Meet Our Members</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Students studying together">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Members Section -->
+    <section id="members">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Members</h2>
+            </div>
+            <div class="members-container" id="membersList">
+                <!-- Member cards will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Teacher Guidance Section -->
+    <section id="guidance">
+        <div class="container">
+            <div class="section-title">
+                <h2>Teacher Guidance</h2>
+            </div>
+            <div class="guidance-container">
+                <div class="guidance-card">
+                    <h3>Effective Time Management</h3>
+                    <p>Create a study schedule that allocates specific time slots for each subject. Prioritize difficult subjects during your peak concentration hours.</p>
+                    <div class="guidance-meta">
+                        <span>By: Dr. Priyanka Sharma</span>
+                        <span>Math Specialist</span>
+                    </div>
+                </div>
+                <div class="guidance-card">
+                    <h3>Note-Taking Strategies</h3>
+                    <p>Develop a system of abbreviations and symbols to take notes quickly during classes. Review and rewrite your notes within 24 hours for better retention.</p>
+                    <div class="guidance-meta">
+                        <span>By: Mr. Rajib Baruah</span>
+                        <span>Science Teacher</span>
+                    </div>
+                </div>
+                <div class="guidance-card">
+                    <h3>Exam Preparation Techniques</h3>
+                    <p>Practice with previous years' question papers to understand the exam pattern. Focus on understanding concepts rather than rote memorization.</p>
+                    <div class="guidance-meta">
+                        <span>By: Ms. Anjali Das</span>
+                        <span>English Mentor</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news">
+        <div class="container">
+            <div class="section-title">
+                <h2>News & Updates</h2>
+            </div>
+            <div class="news-container">
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Study group session">
+                    </div>
+                    <div class="news-content">
+                        <div class="news-date">June 15, 2023</div>
+                        <h3>Weekly Study Group Sessions</h3>
+                        <p>Join our weekly study group sessions every Saturday from 3-5 PM. We'll be covering important topics from Mathematics and Science syllabi.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1422&q=80" alt="Guest lecture">
+                    </div>
+                    <div class="news-content">
+                        <div class="news-date">June 10, 2023</div>
+                        <h3>Guest Lecture on Effective Revision</h3>
+                        <p>We're excited to host Dr. Anil Bora, an educational psychologist, for a special session on effective revision techniques for board exams.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Resource sharing">
+                    </div>
+                    <div class="news-content">
+                        <div class="news-date">June 5, 2023</div>
+                        <h3>New Study Resources Available</h3>
+                        <p>We've added new study materials, including solved question papers and concept summaries, to our shared resource library.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>good.community.assam@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Location</h4>
+                                <p>Assam, India</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <h4>Community</h4>
+                                <p>150+ Active Members</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p>We welcome new members who are committed to academic excellence and willing to share their knowledge with others.</p>
+                </div>
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-text">GOOD</div>
+                    <p>Group of Open-minded Outstanding Doers - Helping Class 10 students excel in their board examinations through collaborative learning and teacher guidance.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#members">Members</a></li>
+                        <li><a href="#guidance">Teacher Guidance</a></li>
+                        <li><a href="#news">News & Updates</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-user"></i> Group Leader: Ximanta Bhuyan</p>
+                    <p><i class="fas fa-envelope"></i> good.community.assam@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i>Assam, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 GOOD - Group of Open-minded Outstanding Doers. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+// Fixed member data
+const members = [
+    { name: "Ximanta Bhuyan", role: "Group Leader", email: "xiimnta@outlook.com", initials: "XB" },
+    { name: "Rituraj Gogoi", role: "Coordinator", email: "rituraj.gogoi89@gmail.com", initials: "RG" },
+    { name: "Manisha Deka", role: "Mentor", email: "manishaaaaadk@gmail.com", initials: "MD" },
+    { name: "Ankita Bora", role: "Specialist", email: "ankitat006@gmail.com", initials: "AB" },
+    { name: "Bikash Saikia", role: "Member", email: "bikashsaikiaaia@gmail.com", initials: "BS" },
+    { name: "Chandan Hazarika", role: "Member", email: "chandann26@gmail.com", initials: "CH" },
+    { name: "Dipankar Baruah", role: "Coordinator", email: "dipankarbbruah@gmail.com", initials: "DB" },
+    { name: "Gitanjali Das", role: "Mentor", email: "gitanjali33@gmail.com", initials: "GD" },
+    { name: "Himangshu Sarma", role: "Member", email: "himaanshuus378@gmail.com", initials: "HS" },
+    { name: "Jitumoni Choudhury", role: "Member", email: "jitumoni.choudhury@gmail.com", initials: "JC" },
+    { name: "Krishna Talukdar", role: "Specialist", email: "krishna.talukdar@gmail.com", initials: "KT" },
+    { name: "Lakhimi Barman", role: "Member", email: "lakhimiiii.99@gmail.com", initials: "LB" },
+    { name: "Monalisa Roy", role: "Member", email: "monaliisa.02@gmail.com", initials: "MR" },
+    { name: "Nabajyoti Nath", role: "Coordinator", email: "nabajyotiith@gmail.com", initials: "NN" },
+    { name: "Pallavi Kalita", role: "Member", email: "pallavii.k@gmail.com", initials: "PK" },
+    { name: "Ranjit Mahanta", role: "Mentor", email: "ranjit.mahanta028@gmail.com", initials: "RM" },
+    { name: "Sanjib Phukan", role: "Member", email: "sanjib.phukan678@gmail.com", initials: "SP" },
+    { name: "Tarali Bordoloi", role: "Specialist", email: "taraliii.brmn@gmail.com", initials: "TB" },
+    { name: "Ujjal Kakati", role: "Member", email: "ujjal.kakati0267@gmail.com", initials: "UK" },
+    { name: "Bhabesh Rajkhowa", role: "Member", email: "bhabesh.rajkhowa02778@gmail.com", initials: "BR" }
+];
+
+// Telegram Bot Configuration
+const TELEGRAM_BOT_TOKEN = '7609668402:AAEODPQ0qjBfLmMtOOfG5h9PY0xdKs5QcRs'; // Replace with your actual bot token
+const TELEGRAM_CHAT_ID = '6142816761'; // Replace with your actual chat ID
+
+// Function to create member card HTML
+function createMemberCard(member) {
+    const roleClass = member.role.toLowerCase().replace(" ", "-");
+    const isLeader = member.role === "Group Leader";
+    
+    return `
+        <div class="member-card ${isLeader ? 'leader-card' : ''}">
+            <div class="member-avatar">${member.initials}</div>
+            <div class="member-name">${member.name}</div>
+            <div class="member-role role-${roleClass}">${member.role}</div>
+            <div class="member-email">${member.email}</div>
+        </div>
+    `;
+}
+
+// Function to display members
+function displayMembers() {
+    const membersList = document.getElementById('membersList');
+    
+    // Clear existing content
+    membersList.innerHTML = '';
+    
+    // Add all members
+    members.forEach(member => {
+        membersList.innerHTML += createMemberCard(member);
+    });
+}
+
+// Function to send message to Telegram
+async function sendToTelegram(message) {
+    try {
+        const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                chat_id: TELEGRAM_CHAT_ID,
+                text: message,
+                parse_mode: 'HTML'
+            })
+        });
+        
+        const data = await response.json();
+        return data.ok;
+    } catch (error) {
+        console.error('Error sending to Telegram:', error);
+        return false;
+    }
+}
+
+// Function to handle contact form submission
+function handleContactForm(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const subject = document.getElementById('subject').value;
+    const message = document.getElementById('message').value;
+    
+    // Create Telegram message
+    const telegramMessage = `
+<b>📧 New Contact Form Submission</b>
+
+<b>Name:</b> ${name}
+<b>Email:</b> ${email}
+<b>Subject:</b> ${subject}
+<b>Message:</b> 
+${message}
+
+<i>Received from GOOD Community Website</i>
+    `;
+    
+    // Send to Telegram
+    sendToTelegram(telegramMessage).then(success => {
+        if (success) {
+            alert('Thank you for your message! We will get back to you soon.');
+            document.getElementById('contactForm').reset();
+        } else {
+            alert('There was an error sending your message. Please try again later.');
+        }
+    });
+}
+
+// Function to handle member contact clicks
+function handleMemberContact() {
+    document.querySelectorAll('.member-email').forEach(emailElement => {
+        emailElement.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const memberName = this.closest('.member-card').querySelector('.member-name').textContent;
+            const memberEmail = this.textContent;
+            const memberRole = this.closest('.member-card').querySelector('.member-role').textContent;
+            
+            const telegramMessage = `
+<b>👤 Member Contact Request</b>
+
+<b>Member Name:</b> ${memberName}
+<b>Role:</b> ${memberRole}
+<b>Email:</b> ${memberEmail}
+
+<i>Someone clicked on member contact from GOOD Community Website</i>
+            `;
+            
+            sendToTelegram(telegramMessage).then(success => {
+                if (success) {
+                    alert(`Contact information for ${memberName} has been noted. We will connect you soon.`);
+                } else {
+                    alert('There was an error processing your request. Please try again later.');
+                }
+            });
+        });
+    });
+}
+
+// Mobile menu toggle
+function setupMobileMenu() {
+    document.querySelector('.mobile-menu').addEventListener('click', function() {
+        document.querySelector('nav ul').classList.toggle('show');
+    });
+}
+
+// Smooth scrolling for navigation links
+function setupSmoothScrolling() {
+    document.querySelectorAll('nav a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            
+            window.scrollTo({
+                top: targetElement.offsetTop - 80,
+                behavior: 'smooth'
+            });
+            
+            // Close mobile menu if open
+            document.querySelector('nav ul').classList.remove('show');
+        });
+    });
+}
+
+// Update footer contact information
+function updateFooterContact() {
+    const footerContact = document.querySelector('.footer-contact');
+    if (footerContact) {
+        footerContact.innerHTML = `
+            <h3>Contact Info</h3>
+            <p><i class="fas fa-user"></i> Group Leader: Ximanta Bhuyan</p>
+            <p><i class="fas fa-envelope"></i> xiimnta@outlook.com</p>
+            <p><i class="fas fa-map-marker-alt"></i> Kaziranga, Assam, India</p>
+            <p><i class="fab fa-telegram"></i> Messages go to Telegram Bot</p>
+        `;
+    }
+}
+
+// Initialize the page
+function initializePage() {
+    displayMembers();
+    setupMobileMenu();
+    setupSmoothScrolling();
+    updateFooterContact();
+    
+    // Set up form submission
+    document.getElementById('contactForm').addEventListener('submit', handleContactForm);
+    
+    // Set up member contact clicks
+    handleMemberContact();
+    
+    // Update contact info in contact section
+    const contactInfo = document.querySelector('.contact-details');
+    if (contactInfo) {
+        contactInfo.innerHTML = `
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                    <h4>Email</h4>
+                    <p>xiimnta@outlook.com</p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                    <h4>Location</h4>
+                    <p>Kaziranga, Assam, India</p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <i class="fab fa-telegram"></i>
+                </div>
+                <div>
+                    <h4>Telegram</h4>
+                    <p>Messages go to our bot</p>
+                </div>
+            </div>
+        `;
+    }
+}
+
+// Initialize when DOM is loaded
+document.addEventListener('DOMContentLoaded', initializePage);
+    </script>
+</body>
+</html>
